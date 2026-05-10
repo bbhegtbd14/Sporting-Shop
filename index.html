@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <link rel="icon" type="image/png" href="image/image du logo de navigation.webp">
 <meta charset="UTF-8">
 <title>SportShop</title>
 
@@ -12,7 +13,6 @@ body{
     padding-top:80px;
 }
 
-/* HEADER FIXE */
 header{
     position:fixed;
     top:0;
@@ -33,15 +33,57 @@ header{
     cursor:pointer;
 }
 
-nav span{
-    color:white;
-    margin:0 10px;
-    cursor:pointer;
+nav{
+    margin-left:-90px;
+    display:flex;
+    gap:10px;
 }
 
-/* SEARCH */
+nav span{
+    background:orangered;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav span:hover{
+    background:orange;
+    transform:scale(1.05);
+}
+
 .search-box{
     display:flex;
+    align-items:center;
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+    margin-left:20px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.search-box input{
+    border:none;
+    outline:none;
+    padding:12px 18px;
+    width:220px;
+    font-size:15px;
+}
+
+.search-box button{
+    border:none;
+    background:orangered;
+    color:white;
+    padding:12px 18px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    background:orange;
 }
 
 .search-box input{
@@ -49,17 +91,15 @@ nav span{
     border:none;
 }
 
-/* HERO */
 .hero{
-    height:500px;
-    background:url('https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1600&q=80') center/cover;
+    height:555px;
+    background:url('image/image d accueil.webp') center/cover;
     display:flex;
     justify-content:center;
     align-items:center;
     color:white;
 }
 
-/* PRODUITS */
 .container{
     display:grid;
     grid-template-columns:repeat(4,1fr);
@@ -99,6 +139,22 @@ nav span{
 
 .stars span.active{color:gold;}
 
+/* bouton acheter */
+.product button{
+    margin-top:10px;
+    padding:8px;
+    width:100%;
+    border:none;
+    background:#0a1f44;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.product button:hover{
+    background:#1c3c78;
+}
+
 footer{
     background:#0a1f44;
     color:white;
@@ -106,11 +162,9 @@ footer{
     padding:20px;
 }
 
-
-/* BARRE CATEGORIES */
 .categories{
     position:fixed;
-    top:60px;
+    top:85px;
     width:100%;
     background:white;
     padding:10px;
@@ -124,16 +178,139 @@ footer{
 .categories button{
     padding:8px 15px;
     border:none;
-    background:#0a1f44;
+    background:orangered;
     color:white;
     cursor:pointer;
     border-radius:5px;
 }
 
 .categories button:hover{
+    background:orange;
+}
+
+
+.buy-btn{
+    margin-top:10px;
+    padding:8px;
+    width:100%;
+    border:none;
+    background:#0a1f44;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.buy-btn:hover{
     background:#1c3c78;
 }
 
+
+.hero-content{
+    text-align:center;
+}
+
+.hero-btn{
+    margin-top:70px;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:6px;
+    background:orangered;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    background:orange;
+    transform:scale(1.05);
+}
+
+
+.product{
+    background:white;
+    padding:15px;
+    position:relative;
+    border-radius:10px;
+    transition:0.4s ease;
+    cursor:pointer;
+    overflow:hidden;
+}
+
+/* effet au survol */
+.product:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* animation image */
+.product img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    transition:0.4s ease;
+}
+
+.product:hover img{
+    transform:scale(1.08);
+}
+
+/* transition boutons */
+.product button,
+.buy-btn{
+    transition:0.3s ease;
+}
+
+.product button:hover,
+.buy-btn:hover{
+    transform:scale(1.05);
+}
+
+/* animation favoris */
+.fav{
+    transition:0.3s ease;
+}
+
+.fav:hover{
+    transform:scale(1.2);
+}
+
+/* animation étoiles */
+.stars span{
+    transition:0.2s ease;
+}
+
+.stars span:hover{
+    transform:scale(1.3);
+}
+
+
+.logo{
+    display:flex;
+    align-items:center;
+    height:60px;
+}
+
+.logo img{
+    height:100%;
+    max-height:50px;
+    width:auto;
+    object-fit:contain;
+    cursor:pointer;
+}
+
+.h1-Nos-produit{
+    display:block;
+    margin:20px auto;
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:6px;
+    background:orangered;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
 
 </style>
 </head>
@@ -141,14 +318,17 @@ footer{
 <body>
 
 <header>
-<div class="logo" onclick="goHome()">🏆 SportShop</div>
+
+    <div class="logo" onclick="goHome()">
+    <img src="image/SPORTSHOP.png" alt="SportShop Logo">
+</div>
 
 <div style="display:flex;align-items:center;">
 <nav>
 <span onclick="scrollToSection('hero')">Accueil</span>
 <span onclick="scrollToSection('homePage')">Produits</span>
 <span onclick="scrollToSection('contact')">Contact</span>
-<span onclick="showFavorites()">Favoris ❤️</span>
+
 </nav>
 
 <div class="search-box">
@@ -157,12 +337,17 @@ footer{
 </div>
 </div>
 </header>
- 
-
 
 <section class="hero" id="hero">
-<h1>Améliore tes performances 💪</h1>
+    <div class="hero-content">
+        <h1>Améliore tes performances 💪</h1>
+
+        <button class="hero-btn" onclick="scrollToSection('homePage')">
+            Nos Produits
+        </button>
+    </div>
 </section>
+<button class="h1-Nos-produit">Nos produit</button>
 
 <section id="homePage">
 <div class="container"></div>
@@ -174,412 +359,334 @@ footer{
 </section>
 
 <footer id="contact">
-    <section id="productPage" style="display:none; padding:30px;">
-    <button onclick="backHome()">⬅ Retour</button>
-    <div id="productDetail" style="margin-top:20px;"></div>
-</section> 
-
 <p>© 2026 SportShop</p>
 <p>📧 contact@sportshop.com</p>
-<p>📞 +221 77 123 45 67</p>
+<p>📞 +221 76 412 22 86</p>
 </footer>
 
-<!-- BARRE CATEGORIES -->
 <div class="categories">
-    <button onclick="filterCategory('all')">Tous</button>
-    <button onclick="filterCategory('football')">Football</button>
-    <button onclick="filterCategory('basketball')">Basketball</button>
-    <button onclick="filterCategory('tennis')">Tennis</button>
-    <button onclick="filterCategory('volleyball')">Volleyball</button>
-    <button onclick="filterCategory('handball')">Handball</button>
-    <button onclick="filterCategory('baseball')">Baseball</button>
+<button onclick="filterCategory('all')">Tous</button>
+<button onclick="filterCategory('football')">Football</button>
+<button onclick="filterCategory('basketball')">Basketball</button>
+<button onclick="filterCategory('tennis')">Tennis</button>
+<button onclick="filterCategory('volleyball')">Volleyball</button>
+<button onclick="filterCategory('handball')">Handball</button>
+<button onclick="filterCategory('baseball')">Baseball</button>
+</div>
+
+<div id="popup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:2000;">
+    <div style="background:white; padding:20px; width:300px; text-align:center; position:relative;">
+        <span onclick="closePopup()" style="position:absolute; top:10px; right:10px; cursor:pointer;">❌</span>
+        <img id="popupImg" style="width:100%; height:200px; object-fit:cover;">
+        <h3 id="popupName"></h3>
+        <p id="popupDesc"></p>
+        <p id="popupPrice"></p>
+
+        <!-- ✅ BOUTON AJOUTÉ -->
+        <button class="buy-btn" onclick="acheterDepuisPopup()">Acheter</button>
+    </div>
 </div>
 
 <script>
 
 /* NAVIGATION */
 function scrollToSection(id){
-    document.getElementById(id).scrollIntoView({
-        behavior:"smooth"
-    });
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
+function goHome(){location.reload();}
 
-function goHome(){
-    location.reload();
-}
-
-/* PRODUITS */
+/* TON DATA (exemple court ici mais tu gardes le tien) */
 const productsData = [
-    // categorie football
-{cat:"football", name:"Chaussures Football", img:"image/image categorie football 4.jpg", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"image/image categorie football 2.jpg", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"image/image categorie football 5.jpg", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"image/image categorie football 6.jpg", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"image/image categorie football 7.avif", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"image/image categorie football 8.avif", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"image/image categorie football 9.webp", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"image/image categorie football 10.jpg", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"image/image categorie football 11.jpg", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"image/image categorie football 12.webp", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Chaussures Football", img:"https://picsum.photos/300?1", desc:"Chaussures pro", price:"50€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-{cat:"football", name:"Ballon Football", img:"https://picsum.photos/300?2", desc:"Ballon match", price:"40€"},
-
-// categorie basketball 
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Ballon Basket", img:"https://picsum.photos/300?3", desc:"Ballon officiel", price:"30€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-{cat:"basketball", name:"Chaussures Basket", img:"https://picsum.photos/300?4", desc:"Chaussures pro", price:"60€"},
-
-// categorie tennis
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Raquette Tennis", img:"https://picsum.photos/300?5", desc:"Raquette", price:"70€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-{cat:"tennis", name:"Balles Tennis", img:"https://picsum.photos/300?6", desc:"Balles", price:"20€"},
-
-// categorie volleyball
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Ballon Volley", img:"https://picsum.photos/300?7", desc:"Ballon", price:"25€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-{cat:"volleyball", name:"Genouillère", img:"https://picsum.photos/300?8", desc:"Protection", price:"15€"},
-
-// categorie handball
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Ballon Handball", img:"https://picsum.photos/300?9", desc:"Ballon", price:"35€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
-{cat:"handball", name:"Chaussures Handball", img:"https://picsum.photos/300?10", desc:"Chaussures", price:"55€"},
 
 
-// categorie baseball
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussures Football", img:"image/image categorie football 1.webp", desc:"Chaussures de qualité", price:"14.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 1.jpg", desc:"Ballon de qualité", price:"14.100 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Maillot Basketball", img:"image/images categorie basketball 7.webp", desc:"Maillot de qualité", price:"29.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Casquette Tennis", img:"image/image categorie tennis 37.webp", desc:"Casquette de qualité", price:"16.500 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Casque Baseball", img:"image/image categorie baseball 25.webp", desc:"Casque de qualité", price:"12.300 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 1.jpg", desc:"Ballon de qualité", price:"13.400 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Maillot Football", img:"image/image categorie football 18.jpg", desc:"Maillot de qualité", price:"28.700 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 21.jpg", desc:"Maillot de qualité", price:"29.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau Poignet Basketball", img:"image/image categorie basketball 48.jpg", desc:"Bandeau Poignet de qualité", price:"1.600 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 8.webp", desc:"Ballon de qualité", price:"11.200 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Batte Baseball", img:"image/image categorie baseball 17.webp", desc:"Batte de qualité", price:"13.200 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 10.webp", desc:"Ballon de qualité", price:"15.500 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussettes Football", img:"image/image categorie football 25.jpg", desc:"Chaussettes de qualité", price:"1.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 20.webp", desc:"Maillot de qualité", price:"34.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau Basketball", img:"image/images categorie basketball 33.jpg", desc:"Bandeau de qualité", price:"1.200 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Maillot Tennis", img:"image/image categorie tennis 27.webp", desc:"Maillot de qualité", price:"21.300 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Maillot Baseball", img:"image/image categorie baseball 39.jpg", desc:"Maillot de qualité", price:"24.800 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Maillot Volleyball", img:"image/image categorie volley-ball 17.webp", desc:"Maillot de qualité", price:"25.900 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussettes Football", img:"image/image categorie football 28.webp", desc:"Chaussettes de qualité", price:"24.400 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 6.jpg", desc:"Ballon de qualité", price:"12.900 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Ballon Basketball", img:"image/images categorie basketball 19.jpg", desc:"Ballon de qualité", price:"13.700 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Maillot Tennis", img:"image/image categorie tennis 23.jpg", desc:"Maillot de qualité", price:"26.500 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Maillot Baseball", img:"image/image categorie baseball 35.webp", desc:"Maillot de qualité", price:"23.600 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 5.avif", desc:"Ballon de qualité", price:"13.500 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Ballon Football", img:"image/images categorie football 39.jpg", desc:"Ballon de qualité", price:"11.400 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 8.webp", desc:"Ballon de qualité", price:"19.800 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau Poignet Basketball", img:"image/image categorie basketball 50.webp", desc:"Bandeau Poignet de qualité", price:"1.400 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 10.avif", desc:"Ballon de qualité", price:"16.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"casque Baseball", img:"image/image categorie baseball 22.jpg", desc:"casque de qualité", price:"13.000 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Genouillères Volleyball", img:"image/image categorie volley-ball 30.webp", desc:"Genouillères de qualité", price:"2.600 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Ballon Football", img:"image/images categorie football 31.jpg", desc:"Ballon de qualité", price:"12.800 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 22.jpg", desc:"Maillot de qualité", price:"10.200 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Chaussettes Basketball", img:"image/image categorie basketball 41.webp", desc:"Chaussettes de qualité", price:"1.500 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Maillot Tennis", img:"image/image categorie tennis 29.jpg", desc:"Maillot de qualité", price:"24.300 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"casque Baseball", img:"image/image categorie baseball 26.avif", desc:"casque de qualité", price:"22.700 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Maillot Volleyball", img:"image/image categorie volley-ball 16.jpg", desc:"Maillot de qualité", price:"26.900 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Maillot Football", img:"image/image categorie football 15.avif", desc:"Maillot de qualité", price:"24.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 3.avif", desc:"Ballon de qualité", price:"7.600 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau Poignet Basketball", img:"image/image categorie basketball 47.jpg", desc:"Bandeau Poignet de qualité", price:"2.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Raquette Tennis", img:"image/image categorie tennis 13.jpg", desc:"Raquette de qualité", price:"20.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Batte Baseball", img:"image/image categorie baseball 11.webp", desc:"Batte de qualité", price:"14.600 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Maillot de qualité", img:"image/image categorie volley-ball 15.jpg", desc:"Maillot de qualité", price:"23.500 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Ballon Football", img:"image/images categorie football 33.jpg", desc:"Ballon de qualité", price:"7.500 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 10.avif", desc:"Ballon de qualité", price:"9.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Maillot Basketball", img:"image/images categorie basketball 4.webp", desc:"Maillot de qualité", price:"26.500 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 6.jpg", desc:"Ballon de qualité", price:"13.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Maillot Baseball", img:"image/image categorie baseball 36.webp", desc:"Maillot de qualité", price:"17.000 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Maillot Volleyball", img:"image/image categorie volley-ball 12.jpg", desc:"Maillot de qualité", price:"31.000 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Maillot Football", img:"image/images categorie basketball 8.jpg", desc:"Maillot de qualité", price:"32.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 9.webp", desc:"BalloN de qualité", price:"12.300 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Chaussettes Basketball", img:"image/image categorie basketball 45.avif", desc:"Chaussettes de qualité", price:"25.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Maillot Tennis", img:"image/image categorie tennis 24.jpg", desc:"Maillot de qualité", price:"30.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Casque Baseball", img:"image/image categorie baseball 23.jpg", desc:"Casque de qualité", price:"5.500 FCFA"},
 
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Batte Baseball", img:"https://picsum.photos/300?11", desc:"Batte", price:"45€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
-{cat:"baseball", name:"Gant Baseball", img:"https://picsum.photos/300?12", desc:"Gant", price:"35€"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Maillot Volleyball", img:"image/image categorie volley-ball 18.webp", desc:"Maillot de qualité", price:"29.500 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussures Football", img:"image/image categorie football 6.jpg", desc:"Chaussures de qualité", price:"20.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 4.jpg", desc:"Ballon de qualité", price:"17.000 V"},
+/* BASKETBALL */
+{cat:"basketball", name:"Maillot Basketball", img:"image/images categorie basketball 5.jpg", desc:"Maillot de qualité", price:"22.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Raquette Tennis", img:"image/image categorie tennis 17.webp", desc:"Raquette de qualité", price:"10.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Batte Baseball", img:"image/image categorie baseball 14.webp", desc:"Batte de qualité", price:"15.300 FCFA"},
 
-];
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 8.webp", desc:"Ballon de qualité", price:"11.200 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Gants Football", img:"image/images categorie football 43.webp", desc:"Gants de qualité", price:"12.400 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 20.webp", desc:"Maillot de qualité", price:"14.500 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau poignet Basketball", img:"image/image categorie basketball 46.jpg", desc:"Bandeau poignet", price:"2.300 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 2.jpg", desc:"Ballon de qualité", price:"14.600 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Ballon Baseball", img:"image/image categorie baseball 8.jpg", desc:"Ballon de qualité", price:"10.000 FCFA"},
 
-const container = document.querySelector(".container");
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/images categorie volley-ball 3.jpg", desc:"Ballon de qualité", price:"13.300 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussures Football", img:"image/image categorie football 7.avif", desc:"Chaussures de qualité", price:"22.500 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 26.webp", desc:"Maillot de qualité", price:"21.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau poignet Basketball", img:"image/image categorie basketball 48.jpg", desc:"Bandeau poignet de qualité", price:"1.800 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Raquette Tennis", img:"image/image categorie tennis 11.jpg", desc:"Raquette de qualité", price:"15.500 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Batte Baseball", img:"image/image categorie baseball 13.jpg", desc:"Batte de qualité", price:"13.200 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Maillot Volleyball", img:"image/image categorie volley-ball 19.jpg", desc:"Maillot de qualité", price:"26.600 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussures Football", img:"image/image categorie football 4.jpg", desc:"Chaussures de qualité", price:"28.500 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 8.webp", desc:"Ballon de qualité", price:"13.500 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau Basketball", img:"image/image categorie basketball 40.webp", desc:"Bandeau de qualité", price:"2.500 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Casquette Tennis", img:"image/image categorie tennis 32.jpg", desc:"casquette de qualité", price:"20.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Casque Baseball", img:"image/image categorie baseball 28.jpg", desc:"Casque de qualité", price:"12.000 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Genouillères Volleyball", img:"image/image categorie volley-ball 29.jpg", desc:"Genouillères de qualité", price:"14.000 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Ballon  Football", img:"image/images categorie football 40.jpg", desc:"Ballon de qualité", price:"7.500 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 30.webp", desc:"Maillot de qualité", price:"29.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Maillot Basketball", img:"image/images categorie basketball 3.webp", desc:"Maillot de qualité", price:"23.400 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Raquette Tennis", img:"image/image categorie tennis 20.webp", desc:"Raquette de qualité", price:" 10.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Maillot Baseball", img:"image/image categorie baseball 34.webp", desc:"Maillot de qualité ", price:"26.000 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 6.jpg", desc:"Ballon de qualité", price:"12.300 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Ballon Football", img:"image/images categorie football 33.jpg", desc:"Ballon de qualité", price:"15.200 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 23.webp", desc:"Maillot de qualité", price:"28.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Chaussures Basketball", img:"image/images categorie basketball 21.webp", desc:"chassures de qualité", price:"19.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Casquette Tennis", img:"image/image categorie tennis 36.jpg", desc:"casquette de qualité", price:"4.500 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Casque Baseball", img:"image/image categorie baseball 29.jpg", desc:"Casque de qualité", price:"27.000 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 2.jpg", desc:"Ballon de qualité", price:"6.000 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussures Football", img:"image/image categorie football 10.jpg", desc:"Chaussures de qualité", price:"12.400 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 29.webp", desc:"Maillot de qualité", price:"25.500 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Maillot Basketball", img:"image/images categorie basketball 5.jpg", desc:"Maillot de qualité", price:"24.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Casquette Tennis", img:"image/image categorie tennis 35.jpg", desc:"Casquette de qualité", price:"7.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Batte Baseball", img:"image/image categorie baseball 12.webp", desc:"Batte de qualité", price:"13.00 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Maillot Volleyball", img:"image/image categorie volley-ball 13.jpg", desc:"Maillot officiel", price:"23.500 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Gants Football", img:"image/images categorie football 41.jpg", desc:"Gants de qualité", price:"15.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 25.jpg", desc:"Maillot de qualité", price:"13.600 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Bandeau poignet Basketball", img:"image/image categorie basketball 49.webp", desc:"Bandeau poigent de qualité", price:"1.500 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 3.avif", desc:"Ballon de qualité", price:"12.500 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Maillot Baseball", img:"image/image categorie baseball 37.jpg", desc:"Maillot de qualité", price:"14.500 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Genouillères Volleyball", img:"image/image categorie volley-ball 24.webp", desc:"Genouillères de qualité", price:"2.500 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Chaussures Football", img:"image/image categorie football 9.webp", desc:"Chaussures de qualité", price:"17.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Ballon Handball", img:"image/image categorie handball 5.webp", desc:"Ballon de qualité", price:"12.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Ballon Basketball", img:"image/images categorie basketball 17.webp", desc:"Ballon de qualité", price:"10.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Raquette Tennis", img:"image/image categorie tennis 18.webp", desc:"Raquette de qualité", price:"20.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Batte Baseball", img:"image/image categorie baseball 18.webp", desc:"Batte de qualité", price:"10.000 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 10.webp", desc:"Ballon de qualitél", price:"10.000 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Maillot Football", img:"image/image categorie football 13.webp", desc:"Maillot de qualité", price:"21.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 24.jpg", desc:"Maillot de qualité", price:"22.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Ballon Basketball", img:"image/images categorie basketball 15.avif", desc:"Ballon de qualité", price:"11.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 1.avif", desc:"Ballon de qualité", price:"5.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Maillot Baseball", img:"image/image categorie baseball 33.webp", desc:"maillot de qualité", price:" 20.000 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Ballon Volleyball", img:"image/image categorie volley-ball 4.jpg", desc:"Ballon de qualité", price:"12.000 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Maillot Football", img:"image/image categorie football 12.webp", desc:"Maillot de qualité", price:"19.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 27.webp", desc:"Maillot de qualité", price:"18.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Chaussures Basketball", img:"image/images categorie basketball 23.webp", desc:"Chaussures  de qualité", price:"3.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 5.webp", desc:"Ballon de qualitè", price:"13.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Maillot Baseball", img:"image/image categorie baseball 31.webp", desc:"Maillot de qualité", price:"17.000 FCFA"},
+
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Genouillères Volleyball", img:"image/image categorie volley-ball 22.webp", desc:"Genoulliéres de qualité", price:"5.000 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:"Maillot Football", img:"image/image categorie football 14.jpg", desc:"Maillot de qualité", price:"16.000 FCFA"},
+/* HANDBALL */
+{cat:"handball", name:"Maillot Handball", img:"image/image categorie handball 24.jpg", desc:"Maillot de qualité", price:"15.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Ballon Basketball", img:"image/images categorie basketball 20.jpg", desc:"Ballon de qualité", price:"11.000 FCFA"},
+/* TENNIS */
+{cat:"tennis", name:"Ballon Tennis", img:"image/image categorie tennis 10.avif", desc:"Ballon de qualité", price:"7.000 FCFA"},
+/* BASEBALL */
+{cat:"baseball", name:"Ballon Baseball", img:"image/image categorie baseball 3.jpg", desc:"Ballon de qualité", price:"8.000 FCFA"},
+/* VOLLEYBALL */
+{cat:"volleyball", name:"Genouillères Volleyball", img:"image/image categorie volley-ball 23.jpg", desc:"Genouillères", price:"4.000 FCFA"},
+/* FOOTBALL */
+{cat:"football", name:" Ballon Football", img:"image/images categorie football 36.jpg", desc:"Ballon de qualité", price:"9.000 FCFA"},
+/* BASKETBALL */
+{cat:"basketball", name:"Chaussures Basketball", img:"image/images categorie basketball 25.jpg", desc:"Chaussures de qualité", price:"14.000 FCFA"},
+]
+
+
+const container=document.querySelector(".container");
+
+searchInput.addEventListener("keypress", function(e){
+
+    if(e.key === "Enter"){
+        searchProduct();
+    }
+
+});
 
 /* CREATE PRODUCTS */
 productsData.forEach((p,i)=>{
@@ -589,6 +696,7 @@ let div=document.createElement("div");
 div.className="product";
 
 div.innerHTML=`
+<div onclick="openProduct('${p.img}','${p.name}','${p.desc}','${p.price}')">
 <img src="${p.img}">
 <div class="fav" onclick="event.stopPropagation();toggleFav(this,'${id}')">❤</div>
 <h3>${p.name}</h3>
@@ -596,32 +704,63 @@ div.innerHTML=`
 ${[1,2,3,4,5].map(n=>`<span onclick="event.stopPropagation();rate(this,${n},'${id}')">★</span>`).join("")}
 </div>
 <p>${p.price}</p>
+</div>
+
+<button onclick="event.stopPropagation();acheter('${p.name}','${p.price}')">Acheter</button>
 `;
 
 container.appendChild(div);
 });
 
-/* FAVORIS */
-function toggleFav(el,id){
-let favs = JSON.parse(localStorage.getItem("favorites")||"[]");
-
-if(el.classList.toggle("active")){
-    if(!favs.includes(id)) favs.push(id);
-}else{
-    favs=favs.filter(f=>f!==id);
+/* ACHETER */
+function acheter(nom,prix){
+alert("🛒 Achat : "+nom+" - "+prix);
 }
 
+/* POPUP */
+function openProduct(img,name,desc,price){
+document.getElementById("popup").style.display="flex";
+popupImg.src=img;
+popupName.innerText=name;
+popupDesc.innerText=desc||"Pas de description";
+popupPrice.innerText=price;
+}
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+/* RESTE */
+function toggleFav(el,id){
+let favs=JSON.parse(localStorage.getItem("favorites")||"[]");
+if(el.classList.toggle("active")){
+if(!favs.includes(id)) favs.push(id);
+}else{
+favs=favs.filter(f=>f!==id);
+}
 localStorage.setItem("favorites",JSON.stringify(favs));
 }
 
-/* SHOW FAVORITES */
-function showFavorites(){
-    homePage.style.display="none";
-    favoritesPage.style.display="block";
-    loadFavorites();
+function rate(el,val,id){
+let stars=el.parentElement.querySelectorAll("span");
+stars.forEach((s,i)=>s.classList.toggle("active",i<val));
+localStorage.setItem("rate_"+id,val);
 }
 
-/* LOAD FAVORITES */
+function searchProduct(){
+let val=searchInput.value.toLowerCase();
+document.querySelectorAll(".product").forEach(p=>{
+let name=p.querySelector("h3").innerText.toLowerCase();
+p.style.display=name.includes(val)?"block":"none";
+});
+}
+
+function filterCategory(cat){
+document.querySelectorAll(".product").forEach((p,i)=>{
+let productCat=productsData[i].cat;
+p.style.display=(cat==="all"||productCat===cat)?"block":"none";
+});
+}
+
 function loadFavorites(){
     let favContainer = document.getElementById("favContainer");
     favContainer.innerHTML = "";
@@ -634,63 +773,18 @@ function loadFavorites(){
         if(favs.includes(id)){
             let div = document.createElement("div");
             div.className="product";
+
             div.innerHTML = `
-            <img src="${p.img}">
-            <h3>${p.name}</h3>
-            <p>${p.price}</p>
+            <div onclick="openProduct('${p.img}','${p.name}','${p.desc}','${p.price}')">
+                <img src="${p.img}">
+                <h3>${p.name}</h3>
+                <p>${p.price}</p>
+            </div>
+
+            <button onclick="event.stopPropagation();acheter('${p.name}','${p.price}')">Acheter</button>
             `;
+
             favContainer.appendChild(div);
-        }
-    });
-}
-
-/* NOTES */
-function rate(el,val,id){
-let stars=el.parentElement.querySelectorAll("span");
-stars.forEach((s,i)=>s.classList.toggle("active",i<val));
-localStorage.setItem("rate_"+id,val);
-}
-
-/* LOAD */
-window.onload=function(){
-
-let favs=JSON.parse(localStorage.getItem("favorites")||"[]");
-
-document.querySelectorAll(".fav").forEach((el,i)=>{
-if(favs.includes("p"+i)) el.classList.add("active");
-});
-
-document.querySelectorAll(".product").forEach((p,i)=>{
-let saved=localStorage.getItem("rate_p"+i);
-if(saved){
-let stars=p.querySelectorAll("span");
-stars.forEach((s,index)=>{
-if(index<saved) s.classList.add("active");
-});
-}
-});
-};
-
-/* SEARCH */
-function searchProduct(){
-let val=searchInput.value.toLowerCase();
-
-document.querySelectorAll(".product").forEach(p=>{
-let name=p.querySelector("h3").innerText.toLowerCase();
-p.style.display=name.includes(val)?"block":"none";
-});
-}
-
-
-/* FILTER CATEGORY */
-function filterCategory(cat){
-    document.querySelectorAll(".product").forEach((p,i)=>{
-        let productCat = productsData[i].cat;
-
-        if(cat === "all" || productCat === cat){
-            p.style.display = "block";
-        }else{
-            p.style.display = "none";
         }
     });
 }
@@ -698,4 +792,3 @@ function filterCategory(cat){
 
 </body>
 </html>
-
